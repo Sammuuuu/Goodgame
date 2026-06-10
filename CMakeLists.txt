@@ -49,12 +49,20 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     light/light.c
+    buzzer/buzzer.c
+    oled/oled.c
+    sensor/sensor.c
+    motor/motor.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     light
+    buzzer
+    oled
+    sensor
+    motor
 )
 
 # Add project symbols (macros)

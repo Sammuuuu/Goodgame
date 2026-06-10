@@ -3,10 +3,10 @@
 
 #include "main.h"
 
-/* 呼吸灯初始化 */
+/* RGB 彩虹呼吸灯初始化（PA6=R, PA7=G, PB0=B） */
 void Light_Init(void);
 
-/* 呼吸灯循环调用（放在 main 的 while(1) 中） */
-void Light_Breath(void);
+/* 彩虹循环（放在 while(1) 中调用） */
+void Light_Rainbow(void);
 
 #endif /* __LIGHT_H__ */

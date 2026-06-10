@@ -23,7 +23,12 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include <stdio.h>
 #include "light.h"
+#include "buzzer.h"
+#include "oled.h"
+#include "sensor.h"
+#include "motor.h"
 
 /* USER CODE END Includes */
 
@@ -89,7 +94,22 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
 
-  Light_Init();   /* 呼吸灯初始化 */
+  /* PB12 按键：输入 + 内部上拉（按下为低电平） */
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  GPIO_InitStruct.Pin = GPIO_PIN_12;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  Light_Init();    /* 呼吸灯初始化 */
+  Buzzer_Init();   /* 蜂鸣器初始化 */
+  OLED_Init();     /* OLED 初始化 */
+  Sensor_Init();   /* 温湿度传感器 */
+  Motor_Init();    /* ESC 电调初始化 */
+  Motor_SetSpeed(20);  /* 初始 20% 油门 */
+  OLED_ShowStringCenter(3, "PWM:50Hz 1.20ms");
+  OLED_ShowStringCenter(4, "Throttle:  20%");
+  OLED_DrawBar(6, 20, 100);   /* 油门进度条 */
 
   /* USER CODE END 2 */
 
@@ -100,7 +120,46 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    Light_Breath();   /* 呼吸灯 */
+    Light_Rainbow();  /* 彩虹呼吸灯 */
+
+    /* 每秒更新温湿度 */
+    static uint32_t last_sensor = 0;
+    if (HAL_GetTick() - last_sensor >= 1000)
+    {
+      last_sensor = HAL_GetTick();
+      float t, h;
+      Sensor_Read(&t, &h);
+      char buf[21];
+      snprintf(buf, sizeof(buf), "T:%.1fC H:%.1f%%", t, h);
+      OLED_ShowStringCenter(0, buf);
+    }
+
+    /* 按键 PB12：逐档调节油门 0→10→20...→100→0 */
+    static uint8_t  speed = 20;        /* 当前油门 */
+    static uint32_t last_press = 0;
+    static uint8_t  last_btn = 1;
+
+    uint8_t btn = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_12);
+    if (btn == GPIO_PIN_RESET && last_btn == GPIO_PIN_SET)
+    {
+      if (HAL_GetTick() - last_press > 200)
+      {
+        last_press = HAL_GetTick();
+        speed += 10;
+        if (speed > 100) speed = 0;
+        Motor_SetSpeed(speed);
+
+        /* 更新 OLED 波形信息 */
+        uint16_t pulse_us = 1000 + speed * 10;
+        char buf[21];
+        snprintf(buf, sizeof(buf), "PWM:50Hz %lu.%02lums", pulse_us / 1000, pulse_us % 1000);
+        OLED_ShowStringCenter(3, buf);
+        snprintf(buf, sizeof(buf), "Throttle: %3d%%", speed);
+        OLED_ShowStringCenter(4, buf);
+        OLED_DrawBar(6, speed, 100);  /* 进度条 */
+      }
+    }
+    last_btn = btn;
   }
   /* USER CODE END 3 */
 }
