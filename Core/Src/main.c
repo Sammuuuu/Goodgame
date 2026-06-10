@@ -23,6 +23,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include "light.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -87,6 +89,8 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
 
+  Light_Init();   /* 呼吸灯初始化 */
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -96,23 +100,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    /* 软件PWM呼吸灯 — PA7，低亮度（最高占空比 2/10） */
-    static uint8_t duty = 0;   /* 占空比 0~2 */
-    static int8_t dir = 1;     /* 1=增亮, -1=变暗 */
-    static uint8_t hold = 0;   /* 保持周期计数 */
-
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET);
-    HAL_Delay(duty);                               /* 亮 duty ms */
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET);
-    HAL_Delay(10 - duty);                          /* 灭 10-duty ms */
-
-    if (++hold >= 50)                              /* 每0.5秒换档 */
-    {
-      hold = 0;
-      duty += dir;
-      if (duty >= 2) dir = -1;                     /* 最亮 → 变暗 */
-      if (duty == 0) dir =  1;                     /* 最暗 → 变亮 */
-    }
+    Light_Breath();   /* 呼吸灯 */
   }
   /* USER CODE END 3 */
 }
