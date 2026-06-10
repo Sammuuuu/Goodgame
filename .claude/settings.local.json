@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\stlink-server\\\\2.1.1+st.8\\\\bin\\\\stlinkserver.exe\" --help)",
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\stlink-server\\\\2.1.1+st.8\\\\bin\\\\stlinkserver.exe\" --debug 5 --port 54321)",
+      "Bash(kill %1)",
+      "Bash(wait)",
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\programmer\\\\2.22.0+st.1\\\\bin\\\\STM32_Programmer_CLI.exe\" -l STLINK -c port=SWD freq=4000)",
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\programmer\\\\2.22.0+st.1\\\\bin\\\\STM32_Programmer_CLI.exe\" -l STLINK -c port=SWD freq=4000 mode=UR)",
+      "Read(//c/Users/User/AppData/Local/stm32cube/bundles/adoptium-jre/**)",
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\adoptium-jre\\\\21.0.8+9.st.2\\\\bin\\\\java.exe\" -jar \"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\stlink-upgrader\\\\3.17.10+st.1\\\\STLinkUpgrade.jar\" --help)",
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\adoptium-jre\\\\21.0.8+9.st.2\\\\bin\\\\java.exe\" -jar \"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\stlink-upgrader\\\\3.17.10+st.1\\\\STLinkUpgrade.jar\")",
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\programmer\\\\2.22.0+st.1\\\\bin\\\\STM32_Programmer_CLI.exe\" -l STLINK -c port=SWD freq=4000 mode=HotPlug)",
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\programmer\\\\2.22.0+st.1\\\\bin\\\\STM32_Programmer_CLI.exe\" -l STLINK -c port=SWD freq=100)",
+      "Bash(\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\stm32cube\\\\bundles\\\\gnu-tools-for-stm32\\\\14.3.1+st.2\\\\bin\\\\arm-none-eabi-nm.exe\" \"e:\\\\123123\\\\vscodeforstm32\\\\yyy\\\\build\\\\Debug\\\\yyy.elf\")"
+    ]
+  }
+}
